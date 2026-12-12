@@ -7,10 +7,10 @@ module "netapp_account" {
   version  = "0.3.0"
   for_each = var.netapp_accounts
 
-  name                              = each.value.name
+  name                              = local.netapp_accounts_names[each.key]
   location                          = var.location
   resource_group_name               = var.resource_group_name
-  tags                              = coalesce(each.value.tags, var.tags)
+  tags                              = local.netapp_accounts_tags[each.key]
   enable_telemetry                  = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   role_assignments                  = each.value.role_assignments
   active_directories                = each.value.active_directories
